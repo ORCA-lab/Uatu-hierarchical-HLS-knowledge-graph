@@ -1,0 +1,8 @@
+numpy
+scikit-learn
+joblib
+tqdm
+httpx
+tree-sitter
+tree-sitter-cpp
+pytest
