@@ -1,6 +1,6 @@
 # Uatu
 
-Code for our FPT 2026 paper, *Uatu: Uncertainty-Guided Agentic HLS Optimization with Hierarchical
+Code for our ICFPT 2026 paper, *Uatu: Uncertainty-Guided Agentic HLS Optimization with Hierarchical
 Function-Aware Knowledge Graphs*.
 
 Uatu takes a C/C++ kernel and its baseline Vitis HLS report, and asks an LLM to choose pragmas for
@@ -78,6 +78,9 @@ candidate's Vitis run directory is under `out/uatu/work/`.
 A kernel never retrieves its own design points, so with five kernels each task sees evidence from
 the other four. Don't expect the paper's numbers from a knowledge base this small.
 
+The full benchmark (112 kernels and their design points) is not in this repository yet. We plan to
+release it separately.
+
 ## Methods
 
 The first argument of `run_uatu.sh` picks the method. These are the rows of the main table in the
@@ -123,50 +126,14 @@ fields.
 Task directories look like `<tasks>/<kernel id>/baseline/{source/, report/, driver.tcl}`.
 `uatu/build_kb_corpus.py` is what we used to turn raw DSE runs into corpus documents.
 
-## Code map
-
-```
-uatu/
-  run_grid.py             the main loop: slots, retrieval, generation, insertion, synthesis
-  designpoint_mine.py     slot construction from source and baseline diagnostics
-  kg_ast_tree_sitter.py   tree-sitter program structure
-  plan_llm_compact.py     prompt construction and validation of the model's answer
-  prompts/                prompt text
-  kg_build.py             graph construction (with kg_program, kg_slots, kg_similarity, kg_align)
-  kg_retrieval.py         design-level retrieval over the graph
-  kg_structure.py         identifier-free loop signatures and structural similarity
-  kg_nest.py              loop-nest units and coverage-based selection
-  retrieval.py, chunking.py, build_index.py     text index and retrieval
-  synthesis_risk.py       risk score and threshold calibration
-  feedback.py             feedback requests
-  run_hls.py, csynth_parse.py                   Vitis HLS driver and report parsing
-scripts/                  entry points used above
-examples/                 five PolyBench kernels
-tests/                    python -m pytest tests -q
-```
-
-## Reproducing the paper
-
-`run_uatu.sh` uses the settings from the paper: top-3 evidence, temperature 0.2, at most 2048
-output tokens, a single generation, and a 600 s limit on each synthesis run.
-
-Two things may look odd. The script passes a few fixed labels (`KB_LABEL`, `STRATEGY_VERSION`,
-`SEED_NAMESPACE`) with names from our internal runs. We left them alone because the
-knowledge-base label is printed in the prompt and the namespace seeds the sampler, so changing
-them changes the prompts. And the risk thresholds in the paper were calibrated on a larger pool of
-labelled runs; `risk_report.py` calibrates on whatever results you give it, or takes
-`--threshold`.
-
-The full benchmark (112 kernels and their design points) is not in this repository yet. We plan to
-release it separately.
-
 ## Citation
 
 ```bibtex
-@inproceedings{uatu2026,
-  title     = {Uatu: Uncertainty-Guided Agentic HLS Optimization with Hierarchical Function-Aware Knowledge Graphs},
-  booktitle = {International Conference on Field-Programmable Technology (FPT)},
-  year      = {2026}
+@INPROCEEDINGS{yang2026uatu,
+  author={Yang, Hao and Wu, Nan},
+  booktitle={2026 International Conference on Field Programmable Technology (ICFPT)},
+  title={Uatu: Uncertainty-Guided Agentic HLS Optimization with Hierarchical Function-Aware Knowledge Graphs},
+  year={2026}
 }
 ```
 
